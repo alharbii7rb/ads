@@ -1,5 +1,10 @@
 name: build
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths: ["AdBlock.m"]
+permissions:
+  contents: write
 jobs:
   dylib:
     runs-on: macos-latest
@@ -10,7 +15,7 @@ jobs:
           -miphoneos-version-min=13.0
           -framework Foundation -framework UIKit
           AdBlock.m -o AdBlock.dylib
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: AdBlock
-          path: AdBlock.dylib
+          tag_name: latest
+          files: AdBlock.dylib
