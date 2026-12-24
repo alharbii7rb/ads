@@ -95,8 +95,10 @@ static void ABShowWelcome(void) {
     UIViewController *vc = ABTopVC();
     if (!vc) return;
     UIAlertController *alert =
-        [UIAlertController alertControllerWithTitle:@"مرحباً 👋"
-                                            message:@"تم تفعيل مانع الإعلانات"
+        [UIAlertController alertControllerWithTitle:@"🛡️ مانع الإعلانات"
+                                            message:@"تم تفعيل مانع الإعلانات ✅\n\n"
+                                                    @"━━━━━━━━━━━━\n"
+                                                    @"tele:QQ_2_Q"
                                      preferredStyle:UIAlertControllerStyleAlert];
     [alert addAction:[UIAlertAction actionWithTitle:@"تم"
                                               style:UIAlertActionStyleDefault
